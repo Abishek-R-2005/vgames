@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210">
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#736044" opacity=".24"/></pattern><pattern id="wave" width="28" height="15" patternUnits="userSpaceOnUse"><path d="M2 8q4 3 8 0t8 0" fill="none" stroke="#8b805c" opacity=".4"/></pattern></defs>
+<rect width="400" height="210" fill="#d9c399"/><rect width="400" height="210" fill="url(#grid)"/><rect width="400" height="210" fill="url(#wave)"/><rect x="8" y="8" width="384" height="194" fill="none" stroke="#8e734e"/><rect x="11" y="11" width="378" height="188" fill="none" stroke="#8e734e" stroke-width=".5"/>
+<path id="shore" d="M110 107l15-13 8-14 20-5 16-18 17 1 13-9 21 5 16-5 15 8 20-4 19 14 5 14 17 10-4 9-22 5-13 15-15-2-11 12-21 3-14 14-19-3-17 12-23-7-5-11-24-2-14-11-16-1z" fill="#a9a783" stroke="#776b4f" stroke-width="2"/>
+<g fill="none" stroke="#7e7956" stroke-width="1.5"><path d="m164 94 14-23 14 21m-11-12 8 4m5 5 15-25 17 24m-14-13 8 6m14 10 10-16 14 14"/><path d="m166 126 4-13 5 12m-5-9-5 4m5-4 5 3m11 7 4-13 5 12m-6-8-4 3m6-3 5 3"/></g>
+<path d="M66 157q22 6 32-12t23-19q13-6 19 0t26-8q32-21 46-11t29-18" fill="none" stroke="#925a40" stroke-width="2" stroke-dasharray="5 5"/><path d="m239 82 12 13m-11 0 10-14" stroke="#924e37" stroke-width="3"/>
+<g transform="translate(336 136)" fill="#715d41"><circle r="22" fill="none" stroke="#8b7857"/><path d="m0-30 4 23 14-10-10 14 22 3-22 4 10 13L4 8 0 30-4 8-18 18-8 4-30 0-8-3-19-18-4-7z"/><circle r="3" fill="#d9c399"/><text y="-33" text-anchor="middle" font-size="10">N</text></g>
+<text x="200" y="181" font-family="Georgia,serif" font-style="italic" font-size="18" fill="#5f503a" text-anchor="middle">Mystery Island</text></svg>

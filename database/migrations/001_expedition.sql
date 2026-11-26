@@ -1,0 +1,25 @@
+CREATE TABLE IF NOT EXISTS content_versions (id TEXT PRIMARY KEY, document TEXT NOT NULL, published DOUBLE PRECISION NOT NULL);
+CREATE TABLE IF NOT EXISTS characters (id TEXT PRIMARY KEY, name TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS objects (id TEXT PRIMARY KEY, name TEXT NOT NULL, description TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS chests (id TEXT PRIMARY KEY, name TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS riddles (version TEXT REFERENCES content_versions(id), chest TEXT REFERENCES chests(id), prompt TEXT NOT NULL, answer TEXT REFERENCES objects(id), PRIMARY KEY(version,chest));
+CREATE TABLE IF NOT EXISTS puzzle_definitions (version TEXT REFERENCES content_versions(id), id TEXT NOT NULL, prompt TEXT NOT NULL, answer TEXT NOT NULL, PRIMARY KEY(version,id));
+CREATE TABLE IF NOT EXISTS organisers (id TEXT PRIMARY KEY, password_hash TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS rooms (id TEXT PRIMARY KEY, password_hash TEXT NOT NULL, version TEXT NOT NULL REFERENCES content_versions(id), draft TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('waiting','running','paused')), entry_open INTEGER NOT NULL CHECK(entry_open IN (0,1)), announcement TEXT NOT NULL, started DOUBLE PRECISION, paused_at DOUBLE PRECISION, paused_total DOUBLE PRECISION NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS teams (id TEXT PRIMARY KEY, room TEXT NOT NULL REFERENCES rooms(id), name TEXT NOT NULL, name_key TEXT NOT NULL, college TEXT NOT NULL DEFAULT '', pirate TEXT REFERENCES characters(id), seen DOUBLE PRECISION NOT NULL, joined DOUBLE PRECISION NOT NULL, UNIQUE(room,name_key));
+CREATE TABLE IF NOT EXISTS sessions (digest TEXT PRIMARY KEY, team TEXT REFERENCES teams(id), organiser TEXT REFERENCES organisers(id), expires DOUBLE PRECISION NOT NULL, CHECK((team IS NULL) <> (organiser IS NULL)));
+CREATE TABLE IF NOT EXISTS round_progress (team TEXT PRIMARY KEY REFERENCES teams(id), round_no INTEGER NOT NULL CHECK(round_no BETWEEN 1 AND 3), located INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS discoveries (team TEXT REFERENCES teams(id), chest TEXT REFERENCES chests(id), PRIMARY KEY(team,chest));
+CREATE TABLE IF NOT EXISTS inventory (team TEXT REFERENCES teams(id), object TEXT REFERENCES objects(id), consumed INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(team,object));
+CREATE TABLE IF NOT EXISTS map_fragments (team TEXT REFERENCES teams(id), chest TEXT REFERENCES chests(id), PRIMARY KEY(team,chest));
+CREATE TABLE IF NOT EXISTS solutions (team TEXT REFERENCES teams(id), puzzle TEXT NOT NULL, digit TEXT NOT NULL, PRIMARY KEY(team,puzzle));
+CREATE TABLE IF NOT EXISTS hints (team TEXT REFERENCES teams(id), target TEXT NOT NULL, PRIMARY KEY(team,target));
+CREATE TABLE IF NOT EXISTS scores (team TEXT PRIMARY KEY REFERENCES teams(id), points INTEGER NOT NULL DEFAULT 0, mistakes INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS completions (team TEXT PRIMARY KEY REFERENCES teams(id), finished DOUBLE PRECISION NOT NULL, seconds INTEGER NOT NULL CHECK(seconds >= 0));
+CREATE INDEX IF NOT EXISTS teams_by_room ON teams(room);
+CREATE INDEX IF NOT EXISTS sessions_team ON sessions(team);
+CREATE TABLE IF NOT EXISTS scoring_approvals (room TEXT PRIMARY KEY REFERENCES rooms(id), version TEXT NOT NULL REFERENCES content_versions(id));
+CREATE TABLE IF NOT EXISTS entry_clocks (team TEXT PRIMARY KEY REFERENCES teams(id), paused_before DOUBLE PRECISION NOT NULL);
+CREATE TABLE IF NOT EXISTS chest_attempts (team TEXT NOT NULL REFERENCES teams(id), chest TEXT NOT NULL REFERENCES chests(id), mistakes INTEGER NOT NULL CHECK(mistakes BETWEEN 1 AND 3), unlock_at DOUBLE PRECISION, PRIMARY KEY(team,chest));
+CREATE TABLE IF NOT EXISTS finish_times (team TEXT PRIMARY KEY REFERENCES completions(team), elapsed_us BIGINT NOT NULL CHECK(elapsed_us >= 0));
+

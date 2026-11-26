@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="288" viewBox="0 0 512 288">
+  <defs>
+    <pattern id="water" width="28" height="20" patternUnits="userSpaceOnUse"><path d="M3 12q4-4 8 0t8 0" stroke="#998a65" fill="none" stroke-width=".8"/></pattern>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" stroke="#95865c" fill="none" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="512" height="288" fill="#ddca99"/><rect width="512" height="288" fill="url(#grid)"/>
+  <rect x="12" y="12" width="488" height="264" fill="url(#water)" stroke="#665338" stroke-width="2"/>
+  <path d="M13 13h190l-13 21-38 9-17 26-39 7-13 17-40 12-9 28-21 12Zm487 107-33 20-10 29-35 7-17 28-39 12-34 35-44 25h212Z" fill="#b2af79" stroke="#645f42" stroke-width="3"/>
+  <g fill="none" stroke="#777652" stroke-width="1.2"><path d="M20 150q48-18 62-44t67-29l26-21 39-16M302 266q49-30 64-53t65-34l20-28 37-14"/><path d="m36 69 21-30 17 21 24-22 14 12m293 191 20-25 16 18 19-14 15 19"/></g>
+  <path d="M39 225q54-53 103-57t88-49 98-28" fill="none" stroke="#9c5436" stroke-width="3" stroke-dasharray="9 5"/>
+  <g fill="#594e39" font-family="Georgia" font-style="italic" font-size="14"><text x="96" y="143">18</text><text x="163" y="198">27</text><text x="244" y="151">32</text><text x="300" y="120">24</text></g>
+  <g transform="translate(417 70)" fill="#765f3c" stroke="#765f3c"><circle r="31" fill="none"/><circle r="25" fill="none"/><path d="m0-40 6 33 26-16-23 23 30 5-32 4 15 22-22-21-4 28-3-31-25 17 23-24-31-4 32-3-17-24 23 21Z"/></g>
+  <text x="32" y="259" font-family="Georgia" font-size="19" fill="#5a4934">Coastal Soundings</text>
+</svg>
