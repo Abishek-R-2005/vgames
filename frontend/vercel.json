@@ -1,0 +1,9 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://vgamesbd1.onrender.com/api/:path*"
+    }
+  ]
+}
